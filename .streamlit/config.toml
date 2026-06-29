@@ -1,0 +1,10 @@
+# 세무법인 넥스트(TALA) 브랜드 테마
+[theme]
+primaryColor = "#FF7C00"            # 브랜드 오렌지 (강조·버튼·토글)
+backgroundColor = "#FFFFFF"         # 본문 배경(화이트)
+secondaryBackgroundColor = "#F4F5F7"  # 사이드바·카드(라이트 그레이)
+textColor = "#111827"               # 본문 텍스트(다크 네이비)
+font = "sans serif"
+
+[server]
+runOnSave = true

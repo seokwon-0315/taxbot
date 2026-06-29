@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세법 AI 챗봇 — 시스템 소개 | 세무법인 넥스트</title>
+<style>
+  :root{
+    --ink:#1F2430; --ground:#FAF8F4; --paper:#FFFFFF;
+    --brand:#FF7C00; --brand-soft:#FFF1E3; --brand-deep:#C95F00;
+    --slate:#5A6270; --muted:#8A8F98; --line:#ECE6DD; --line-strong:#DED6C9;
+    --good:#1F9D6B;
+  }
+  *{box-sizing:border-box}
+  body{margin:0}
+  .wrap{
+    font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",-apple-system,
+      BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--ground); color:var(--ink);
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  .col{max-width:940px; margin:0 auto; padding:0 24px}
+  .tnum{font-variant-numeric:tabular-nums}
+
+  /* ── header ── */
+  header{padding:54px 0 38px; border-bottom:1px solid var(--line)}
+  .brandline{display:flex; align-items:center; gap:10px; margin-bottom:26px}
+  .mark{width:22px; height:22px; border-radius:6px; background:var(--brand);
+    box-shadow:4px 4px 0 #FFD2A6}
+  .brandline b{font-size:.92rem; font-weight:700; letter-spacing:.02em}
+  .brandline span{color:var(--muted); font-size:.92rem}
+  h1{font-size:2.5rem; line-height:1.12; font-weight:800; margin:0 0 14px;
+    letter-spacing:-.02em; text-wrap:balance}
+  .lede{font-size:1.18rem; color:var(--slate); max-width:62ch; margin:0}
+  .lede b{color:var(--ink); font-weight:700}
+
+  /* ── sections ── */
+  section{padding:46px 0; border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--brand-deep); margin:0 0 14px}
+  h2{font-size:1.5rem; font-weight:800; margin:0 0 8px; letter-spacing:-.01em}
+  .sub{color:var(--slate); margin:0 0 26px; max-width:64ch}
+  p{margin:0 0 14px}
+
+  /* ── feature grid ── */
+  .grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
+  .card{background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    padding:22px 22px 20px}
+  .card .ic{width:34px; height:34px; border-radius:9px; background:var(--brand-soft);
+    display:grid; place-items:center; font-size:1.05rem; margin-bottom:13px}
+  .card h3{font-size:1.04rem; font-weight:750; margin:0 0 6px}
+  .card p{font-size:.94rem; color:var(--slate); margin:0}
+
+  /* ── stat band ── */
+  .stats{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:30px}
+  .stat{flex:1; min-width:150px; background:var(--ink); color:#fff; border-radius:14px;
+    padding:20px 22px}
+  .stat .n{font-size:2.1rem; font-weight:800; letter-spacing:-.02em; line-height:1}
+  .stat .n em{font-style:normal; color:var(--brand); font-size:1.1rem; font-weight:700;
+    margin-left:3px}
+  .stat .k{font-size:.84rem; color:#B9BEC7; margin-top:7px}
+
+  .bars{display:grid; grid-template-columns:auto 1fr auto; gap:8px 14px; align-items:center}
+  .bars .lab{font-size:.9rem; color:var(--ink); white-space:nowrap}
+  .bars .track{height:11px; background:#EFE9E0; border-radius:6px; overflow:hidden}
+  .bars .fill{height:100%; background:var(--brand); border-radius:6px}
+  .bars .v{font-size:.86rem; color:var(--slate); text-align:right; min-width:42px}
+  .twocol{display:grid; grid-template-columns:1fr 1fr; gap:36px}
+  .twocol h4{font-size:.95rem; font-weight:750; margin:0 0 16px; color:var(--ink)}
+  @media(max-width:680px){.twocol{grid-template-columns:1fr; gap:30px}
+    .grid{grid-template-columns:1fr} h1{font-size:2rem}}
+
+  /* ── pipeline ── */
+  .flow{display:flex; flex-direction:column; gap:0}
+  .step{display:grid; grid-template-columns:34px 1fr; gap:16px; padding:14px 0}
+  .step .dot{width:34px; height:34px; border-radius:50%; background:var(--paper);
+    border:2px solid var(--brand); color:var(--brand-deep); font-weight:800;
+    display:grid; place-items:center; font-size:.92rem; z-index:1}
+  .step{position:relative}
+  .step:not(:last-child)::before{content:""; position:absolute; left:16px; top:38px;
+    bottom:-10px; width:2px; background:var(--line-strong)}
+  .step h3{font-size:1.02rem; font-weight:750; margin:2px 0 3px}
+  .step p{font-size:.93rem; color:var(--slate); margin:0}
+  .step .opt{font-size:.72rem; font-weight:700; color:var(--muted); border:1px solid var(--line-strong);
+    border-radius:5px; padding:1px 6px; margin-left:7px; vertical-align:middle}
+
+  /* ── tech table ── */
+  .tech{display:grid; grid-template-columns:auto 1fr; gap:0}
+  .tech .row{display:contents}
+  .tech .t-k{padding:13px 18px 13px 0; border-top:1px solid var(--line); font-weight:700;
+    font-size:.94rem; white-space:nowrap}
+  .tech .t-v{padding:13px 0; border-top:1px solid var(--line); color:var(--slate);
+    font-size:.94rem}
+  .tech .t-v code{background:#F0EBE3; padding:1px 6px; border-radius:5px; font-size:.86em}
+
+  /* ── callout ── */
+  .callout{background:var(--brand-soft); border:1px solid #F6D7B4; border-radius:14px;
+    padding:24px 26px}
+  .callout h3{margin:0 0 14px; font-size:1.08rem; font-weight:750}
+  .steps3{display:flex; flex-direction:column; gap:14px}
+  .s3{display:flex; gap:13px; align-items:flex-start}
+  .s3 .num{flex:none; width:24px; height:24px; border-radius:50%; background:var(--brand);
+    color:#fff; font-weight:800; font-size:.8rem; display:grid; place-items:center; margin-top:1px}
+  .s3 .txt{font-size:.95rem}
+  .s3 code{display:inline-block; background:#fff; border:1px solid #F0D6B6; color:var(--brand-deep);
+    padding:3px 9px; border-radius:6px; font-size:.86rem; margin-top:4px;
+    font-family:"SF Mono",Consolas,Menlo,monospace; word-break:break-all}
+  .s3 b{font-weight:750}
+
+  .note{background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--brand);
+    border-radius:10px; padding:16px 20px; font-size:.9rem; color:var(--slate)}
+  .note b{color:var(--ink)}
+
+  footer{padding:34px 0 56px; color:var(--muted); font-size:.85rem;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px}
+  footer .mk{display:flex; align-items:center; gap:8px}
+  footer .mk span{width:13px; height:13px; border-radius:4px; background:var(--brand)}
+</style>
+
+<div class="wrap">
+<div class="col">
+
+  <header>
+    <div class="brandline">
+      <span class="mark"></span>
+      <b>세무법인 넥스트</b><span>· 세법 AI · TALA</span>
+    </div>
+    <h1>세법 AI 챗봇, 어떻게 만들어졌나</h1>
+    <p class="lede">법령·판례·예규·심판례·집행기준 <b>원문에 근거해서만</b> 답하는
+      세법 질의응답 시스템입니다. AI가 그럴듯하게 지어내지 않고,
+      우리가 모아 둔 <b>실제 출처에서 찾아</b> 답하고 그 원문 링크까지 함께 보여줍니다.</p>
+  </header>
+
+  <!-- WHAT IT DOES -->
+  <section>
+    <span class="eyebrow">무엇을 하는가</span>
+    <h2>실무자가 믿고 쓸 수 있는 답변</h2>
+    <p class="sub">일반 챗봇과 달리, 모든 문장이 우리가 수집한 세법 원문에 연결됩니다.
+      답변 옆 <b>[1] [2]</b> 번호를 누르면 해당 원문이 그대로 열립니다.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ic">📑</div>
+        <h3>출처 기반 답변</h3>
+        <p>법령·시행령·판례·예규·심판례·집행기준에서 근거를 찾아 인용하고,
+          근거 없는 내용은 만들지 않습니다.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🔍</div>
+        <h3>키워드 + 의미 검색</h3>
+        <p>단어가 정확히 일치하지 않아도 의미가 비슷한 조문·사례를 함께 찾는
+          하이브리드 검색을 씁니다.</p>
+      </div>
+      <div class="card">
+        <div class="ic">📌</div>
+        <h3>정확한 조문 바로 찾기</h3>
+        <p>"소득세법 시행령 제154조"처럼 콕 집어 물으면 그 조문 본문을
+          정확히 가져옵니다.</p>
+      </div>
+      <div class="card">
+        <div class="ic">🔗</div>
+        <h3>관련 조문 자동 연결</h3>
+        <p>집행기준·판례·심판례를 찾으면 그것이 인용한 법령·시행령 조문까지
+          함께 끌어와 보여줍니다.</p>
+      </div>
+      <div class="card">
+        <div class="ic">💬</div>
+        <h3>이어지는 대화</h3>
+        <p>"그럼 임원인 경우는?" 같은 후속 질문도 앞 맥락을 이해하고
+          새 근거를 다시 찾아 답합니다.</p>
+      </div>
+      <div class="card">
+        <div class="ic">📊</div>
+        <h3>자료 현황 대시보드</h3>
+        <p>세목별·유형별로 자료가 얼마나 쌓여 있는지 한 화면에서
+          바로 확인할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA -->
+  <section>
+    <span class="eyebrow">담고 있는 자료</span>
+    <h2>약 6,600건의 세법 원문</h2>
+    <p class="sub">국가법령정보센터(law.go.kr)와 국세청 자료를 수집해 검색용으로 쪼개
+      저장합니다. 아래는 현재 수집된 양입니다.</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n tnum">6,579</div><div class="k">고유 문서 수</div></div>
+      <div class="stat"><div class="n tnum">48,533</div><div class="k">검색 단위(청크)</div></div>
+      <div class="stat"><div class="n tnum">14<em>종</em></div><div class="k">세목 분류</div></div>
+    </div>
+
+    <div class="twocol">
+      <div>
+        <h4>세목별 문서 수</h4>
+        <div class="bars tnum">
+          <div class="lab">양도소득세</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="v">1,328</div>
+          <div class="lab">법인세</div><div class="track"><div class="fill" style="width:86%"></div></div><div class="v">1,147</div>
+          <div class="lab">종합소득세</div><div class="track"><div class="fill" style="width:84%"></div></div><div class="v">1,117</div>
+          <div class="lab">상속·증여세</div><div class="track"><div class="fill" style="width:81%"></div></div><div class="v">1,072</div>
+          <div class="lab">부가가치세</div><div class="track"><div class="fill" style="width:67%"></div></div><div class="v">887</div>
+          <div class="lab">국세기본</div><div class="track"><div class="fill" style="width:33%"></div></div><div class="v">444</div>
+          <div class="lab">조세특례</div><div class="track"><div class="fill" style="width:12%"></div></div><div class="v">157</div>
+          <div class="lab">원천세</div><div class="track"><div class="fill" style="width:11%"></div></div><div class="v">148</div>
+          <div class="lab">종합부동산세</div><div class="track"><div class="fill" style="width:5%"></div></div><div class="v">65</div>
+          <div class="lab">국세징수·주세·소비세·국제조세</div><div class="track"><div class="fill" style="width:11%"></div></div><div class="v">140</div>
+        </div>
+      </div>
+      <div>
+        <h4>자료 유형별 문서 수</h4>
+        <div class="bars tnum">
+          <div class="lab">조세심판례</div><div class="track"><div class="fill" style="width:100%"></div></div><div class="v">2,556</div>
+          <div class="lab">질의회신(예규)</div><div class="track"><div class="fill" style="width:79%"></div></div><div class="v">2,031</div>
+          <div class="lab">세법집행기준</div><div class="track"><div class="fill" style="width:30%"></div></div><div class="v">763</div>
+          <div class="lab">판례</div><div class="track"><div class="fill" style="width:25%"></div></div><div class="v">639</div>
+          <div class="lab">헌재결정례</div><div class="track"><div class="fill" style="width:20%"></div></div><div class="v">501</div>
+          <div class="lab">법령·시행령</div><div class="track"><div class="fill" style="width:2%"></div></div><div class="v">30</div>
+          <div class="lab">부칙</div><div class="track"><div class="fill" style="width:2%"></div></div><div class="v">30</div>
+          <div class="lab">행정규칙·해석례</div><div class="track"><div class="fill" style="width:2%"></div></div><div class="v">29</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section>
+    <span class="eyebrow">작동 원리</span>
+    <h2>질문이 답변이 되기까지</h2>
+    <p class="sub">이 방식을 <b>RAG(검색 증강 생성)</b>라고 부릅니다 — AI가 기억에 의존해
+      답하는 대신, 매번 우리 자료에서 근거를 <b>먼저 찾아</b> 그 근거로만 답을 씁니다.</p>
+    <div class="flow">
+      <div class="step"><div class="dot">1</div><div>
+        <h3>질문 해석</h3>
+        <p>후속 질문이면 앞 대화 맥락을 반영해 독립된 검색어로 다시 씁니다.</p></div></div>
+      <div class="step"><div class="dot">2</div><div>
+        <h3>여러 관점으로 분해</h3>
+        <p>한 질문을 여러 하위 질의로 나눠 빠짐없이 검색합니다(Multi-Query).</p></div></div>
+      <div class="step"><div class="dot">3</div><div>
+        <h3>하이브리드 검색</h3>
+        <p>키워드 검색(BM25)과 의미 검색(벡터)을 합쳐 후보 근거를 폭넓게 모읍니다.</p></div></div>
+      <div class="step"><div class="dot">4</div><div>
+        <h3>핵심 근거 선별 <span class="opt">리랭킹</span></h3>
+        <p>모은 후보를 AI가 다시 정렬해 가장 관련 높은 근거를 위로 올립니다.</p></div></div>
+      <div class="step"><div class="dot">5</div><div>
+        <h3>관련 조문 연결</h3>
+        <p>찾은 집행기준·판례가 인용한 법령·시행령 조문을 자동으로 덧붙입니다.</p></div></div>
+      <div class="step"><div class="dot">6</div><div>
+        <h3>답변 생성</h3>
+        <p>선별된 근거<b>만</b> 사용해 결론·상세설명·실무적용·근거원문 형식으로 답합니다.</p></div></div>
+      <div class="step"><div class="dot">7</div><div>
+        <h3>인용 검증 <span class="opt">선택</span></h3>
+        <p>각 인용이 근거와 맞는지 한 번 더 대조·교정합니다(정확도 우선 시 켬).</p></div></div>
+    </div>
+  </section>
+
+  <!-- TECH -->
+  <section>
+    <span class="eyebrow">기술 구성</span>
+    <h2>무엇으로 만들었나</h2>
+    <p class="sub">모두 이 PC 안에서 돌아가며, 외부에 보내는 것은 LLM 호출뿐입니다.</p>
+    <div class="tech">
+      <div class="row"><div class="t-k">화면(UI)</div><div class="t-v">Streamlit — 챗봇 화면과 대시보드를 한 앱으로 제공</div></div>
+      <div class="row"><div class="t-k">답변 생성 LLM</div><div class="t-v"><code>Gemini 2.5 Flash</code> — 가볍고 빠른 모델. 설정 한 줄로 교체 가능</div></div>
+      <div class="row"><div class="t-k">의미 검색(임베딩)</div><div class="t-v"><code>multilingual-e5-base</code> — PC에서 직접 실행(외부 전송 없음)</div></div>
+      <div class="row"><div class="t-k">검색 저장소</div><div class="t-v">numpy 벡터 파일(약 157MB) — 별도 DB 서버 불필요</div></div>
+      <div class="row"><div class="t-k">자료 출처</div><div class="t-v">국가법령정보센터 Open API + 국세청(taxlaw.nts.go.kr)</div></div>
+    </div>
+  </section>
+
+  <!-- RUN & SHARE -->
+  <section>
+    <span class="eyebrow">사용 · 공유</span>
+    <h2>실행하고 동료와 나누기</h2>
+    <p class="sub">앱을 켠 PC가 서버 역할을 합니다. 같은 네트워크(사내망)의 동료는
+      주소만 입력하면 바로 접속합니다.</p>
+    <div class="callout">
+      <h3>같은 네트워크에서 공유하는 법</h3>
+      <div class="steps3">
+        <div class="s3"><div class="num">1</div><div class="txt">
+          <b>고정 포트로 실행</b> (서버 PC에서)
+          <br><code>streamlit run home.py --server.address 0.0.0.0 --server.port 8501</code></div></div>
+        <div class="s3"><div class="num">2</div><div class="txt">
+          <b>방화벽에서 8501 포트 허용</b> — 관리자 PowerShell에서 한 번만
+          <br><code>New-NetFirewallRule -DisplayName "Streamlit TaxBot" -Direction Inbound -LocalPort 8501 -Protocol TCP -Action Allow</code></div></div>
+        <div class="s3"><div class="num">3</div><div class="txt">
+          <b>동료에게 이 주소 공유</b>
+          <br><code>http://192.168.0.29:8501</code></div></div>
+      </div>
+    </div>
+    <p style="margin:18px 0 0"></p>
+    <div class="note">
+      <b>알아둘 점</b> · 서버 PC가 켜져 있고 앱이 실행 중일 때만 접속됩니다.
+      IP(192.168.0.29)는 공유기 재부팅 시 바뀔 수 있어, 상시 운영하려면 고정 IP 또는 사내 서버 배포를 권장합니다.
+    </div>
+  </section>
+
+  <!-- LIMITS -->
+  <section>
+    <span class="eyebrow">한계 · 주의</span>
+    <h2>이렇게 쓰는 것이 안전합니다</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>시점(개정) 차이</h3>
+        <p>오래된 판례·예규는 당시 법 조문을 기준으로 합니다. 조문 번호 체계가
+          바뀌었을 수 있으니 현행 법령과 함께 확인하세요.</p>
+      </div>
+      <div class="card">
+        <h3>최종 판단은 사람이</h3>
+        <p>실무 적용 전 원문 링크로 직접 확인하는 것을 전제로 한 보조 도구입니다.</p>
+      </div>
+      <div class="card">
+        <h3>대화 기록 공유</h3>
+        <p>현재는 사용자 구분이 없어 접속자가 같은 대화 목록을 함께 봅니다.</p>
+      </div>
+      <div class="card">
+        <h3>자료는 계속 보강 중</h3>
+        <p>일부 세목(주세·소비세 등)은 아직 자료가 적습니다. 수집 범위를 넓혀가고 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mk"><span></span> 세무법인 넥스트 · 세법 AI (TALA)</div>
+    <div>내부용 문서 · 2026</div>
+  </footer>
+
+</div>
+</div>
+
+</body>
+</html>
